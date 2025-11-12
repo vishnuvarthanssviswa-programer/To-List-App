@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>To-Do List</h1>
+        <p class="lead">Organize your daily tasks and save them locally.</p>
+      </div>
+    </header>
+
+    <main class="card">
+      <div class="add-row">
+        <input id="newTodo" class="new-todo" placeholder="Add a new task..." />
+        <button id="addBtn" class="add-btn">Add</button>
+      </div>
+
+      <div class="controls">
+        <div class="filters">
+          <button data-filter="all" class="active">All</button>
+          <button data-filter="active">Active</button>
+          <button data-filter="completed">Completed</button>
+        </div>
+        <div class="count" id="count">0 tasks</div>
+      </div>
+
+      <ul id="list" class="todo-list"></ul>
+      <div class="empty" id="emptyMsg" hidden>All done 🎉</div>
+
+      <footer class="tools">
+        <button id="clearCompleted" class="danger">Clear completed</button>
+        <button id="clearAll">Clear all</button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
