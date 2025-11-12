@@ -3,273 +3,43 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Simple To‑Do List</title>
-  <style>
-    :root{--bg:#0f1724;--card:#0b1220;--muted:#94a3b8;--accent:#60a5fa;--success:#34d399;--danger:#fb7185}
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
-      background:linear-gradient(180deg,#071028 0%, #07203a 100%);
-      color:#e6eef8; display:flex; align-items:center; justify-content:center; padding:32px;
-    }
-    .wrap{width:100%; max-width:760px}
-
-    header{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
-    h1{font-size:1.6rem;margin:0}
-    p.lead{margin:0;color:var(--muted);font-size:.95rem}
-
-    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px;border-radius:14px;box-shadow:0 8px 30px rgba(2,6,23,.6)}
-
-    .add-row{display:flex;gap:8px;margin-bottom:14px}
-    input.new-todo{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;font-size:1rem}
-    button.add-btn{padding:0 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#3b82f6);color:#02203a;font-weight:600;cursor:pointer}
-    button.add-btn:active{transform:translateY(1px)}
-
-    .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-    .filters{display:flex;gap:6px}
-    .filters button{background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;color:var(--muted);cursor:pointer}
-    .filters button.active{border-color:var(--accent);color:var(--accent);box-shadow:0 4px 16px rgba(96,165,250,0.12)}
-
-    .count{margin-left:auto;color:var(--muted);font-size:.95rem}
-
-    ul.todo-list{list-style:none;margin:0;padding:0;display:block}
-    li.task{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.02);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));}
-    li.task.dragging{opacity:.5}
-
-    .checkbox{width:20px;height:20px;min-width:20px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
-    .checkbox input{display:none}
-    .checkbox.checked{background:linear-gradient(180deg,var(--success),#10b981);border:none;color:#012117}
-
-    .label{flex:1;min-width:0}
-    .label .text{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .label .text.completed{opacity:.6;text-decoration:line-through}
-    .meta{display:flex;gap:8px;align-items:center}
-
-    .small-btn{background:transparent;border:0;color:var(--muted);cursor:pointer;padding:6px;border-radius:8px}
-    .small-btn:hover{color:#fff}
-
-    .edit-input{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
-
-    .empty{padding:22px;text-align:center;color:var(--muted)}
-
-    footer.tools{display:flex;gap:8px;margin-top:12px;align-items:center}
-    .danger{color:var(--danger);border-color:transparent;background:rgba(251,113,133,0.06);padding:8px;border-radius:8px;cursor:pointer}
-
-    @media (max-width:520px){.lead{display:none}.count{display:none}}
-  </style>
+  <title>Simple To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="wrap">
     <header>
       <div>
-        <h1>To‑Do List</h1>
-        <p class="lead">Organize tasks — add, edit, complete, reorder. Saved locally in your browser.</p>
+        <h1>To-Do List</h1>
+        <p class="lead">Organize your daily tasks and save them locally.</p>
       </div>
     </header>
 
-    <main class="card" role="application" aria-label="To do application">
+    <main class="card">
       <div class="add-row">
-        <input id="newTodo" class="new-todo" placeholder="Add a new task and press Enter or click Add" aria-label="New to-do" />
-        <button id="addBtn" class="add-btn" aria-label="Add task">Add</button>
+        <input id="newTodo" class="new-todo" placeholder="Add a new task..." />
+        <button id="addBtn" class="add-btn">Add</button>
       </div>
 
       <div class="controls">
-        <div class="filters" role="tablist" aria-label="Filter tasks">
-          <button data-filter="all" class="active" role="tab" aria-selected="true">All</button>
-          <button data-filter="active" role="tab">Active</button>
-          <button data-filter="completed" role="tab">Completed</button>
+        <div class="filters">
+          <button data-filter="all" class="active">All</button>
+          <button data-filter="active">Active</button>
+          <button data-filter="completed">Completed</button>
         </div>
         <div class="count" id="count">0 tasks</div>
       </div>
 
-      <ul id="list" class="todo-list" aria-live="polite"></ul>
-
-      <div class="empty" id="emptyMsg" hidden>You're all caught up — add a task to get started ✨</div>
+      <ul id="list" class="todo-list"></ul>
+      <div class="empty" id="emptyMsg" hidden>All done 🎉</div>
 
       <footer class="tools">
-        <button id="clearCompleted" class="small-btn danger">Clear completed</button>
-        <button id="clearAll" class="small-btn">Clear all</button>
-        <div style="margin-left:auto;color:var(--muted);font-size:.9rem">LocalStorage: <span id="storageState">—</span></div>
+        <button id="clearCompleted" class="danger">Clear completed</button>
+        <button id="clearAll">Clear all</button>
       </footer>
     </main>
   </div>
 
-  <script>
-    // Simple, accessible To-Do app with localStorage and drag-to-reorder
-    const listEl = document.getElementById('list');
-    const newTodo = document.getElementById('newTodo');
-    const addBtn = document.getElementById('addBtn');
-    const countEl = document.getElementById('count');
-    const emptyMsg = document.getElementById('emptyMsg');
-    const filters = document.querySelectorAll('.filters button');
-    const clearCompleted = document.getElementById('clearCompleted');
-    const clearAll = document.getElementById('clearAll');
-    const storageState = document.getElementById('storageState');
-
-    let todos = []; // {id, text, done}
-    let filter = 'all';
-    let dragSrc = null;
-
-    // Utilities
-    const uid = ()=>Math.random().toString(36).slice(2,9);
-
-    function save(){
-      try{
-        localStorage.setItem('simple_todos_v1', JSON.stringify(todos));
-        storageState.textContent = 'saved';
-      }catch(e){
-        storageState.textContent = 'error';
-      }
-    }
-    function load(){
-      const raw = localStorage.getItem('simple_todos_v1');
-      if(raw){
-        try{ todos = JSON.parse(raw) || []; }catch{ todos = [] }
-      }else{
-        // starter sample (only when first run)
-        todos = [
-          {id:uid(), text:'Buy groceries', done:false},
-          {id:uid(), text:'Read 20 pages of a book', done:false},
-          {id:uid(), text:'Pay phone bill', done:true}
-        ];
-        save();
-      }
-    }
-
-    function render(){
-      listEl.innerHTML = '';
-      const visible = todos.filter(t => {
-        if(filter==='active') return !t.done;
-        if(filter==='completed') return t.done;
-        return true;
-      });
-
-      if(visible.length===0){ emptyMsg.hidden=false; } else { emptyMsg.hidden=true }
-
-      visible.forEach(todo => {
-        const li = document.createElement('li');
-        li.className = 'task';
-        li.draggable = true;
-        li.dataset.id = todo.id;
-
-        // drag events
-        li.addEventListener('dragstart', e=>{ li.classList.add('dragging'); dragSrc = todo.id; e.dataTransfer.effectAllowed='move'; });
-        li.addEventListener('dragend', e=>{ li.classList.remove('dragging'); dragSrc=null; save(); render(); });
-        li.addEventListener('dragover', e=>{ e.preventDefault(); e.dataTransfer.dropEffect='move'; });
-        li.addEventListener('drop', e=>{
-          e.preventDefault();
-          const targetId = li.dataset.id;
-          if(!dragSrc || dragSrc===targetId) return;
-          const srcIndex = todos.findIndex(t=>t.id===dragSrc);
-          const targetIndex = todos.findIndex(t=>t.id===targetId);
-          const [item] = todos.splice(srcIndex,1);
-          todos.splice(targetIndex,0,item);
-          save(); render();
-        });
-
-        // checkbox
-        const cb = document.createElement('button');
-        cb.className = 'checkbox' + (todo.done ? ' checked' : '');
-        cb.setAttribute('aria-pressed', String(!!todo.done));
-        cb.title = todo.done ? 'Mark as not done' : 'Mark as done';
-        cb.innerHTML = todo.done ? '✓' : '';
-        cb.addEventListener('click', ()=>{
-          todo.done = !todo.done; save(); render();
-        });
-
-        // label / text
-        const label = document.createElement('div');
-        label.className = 'label';
-        label.tabIndex = 0;
-
-        const span = document.createElement('span');
-        span.className = 'text' + (todo.done? ' completed' : '');
-        span.textContent = todo.text;
-        span.title = todo.text;
-
-        // double click to edit
-        span.addEventListener('dblclick', ()=> startEdit(todo, li, span));
-
-        // keyboard: Enter to edit when focused
-        label.addEventListener('keydown', (e)=>{
-          if(e.key==='Enter') startEdit(todo, li, span);
-        });
-
-        label.appendChild(span);
-
-        // meta buttons
-        const meta = document.createElement('div'); meta.className='meta';
-        const editBtn = document.createElement('button'); editBtn.className='small-btn'; editBtn.title='Edit'; editBtn.innerHTML='✎';
-        editBtn.addEventListener('click', ()=> startEdit(todo, li, span));
-
-        const delBtn = document.createElement('button'); delBtn.className='small-btn'; delBtn.title='Delete'; delBtn.innerHTML='🗑';
-        delBtn.addEventListener('click', ()=>{
-          todos = todos.filter(t=>t.id!==todo.id); save(); render();
-        });
-
-        meta.appendChild(editBtn); meta.appendChild(delBtn);
-
-        li.appendChild(cb); li.appendChild(label); li.appendChild(meta);
-        listEl.appendChild(li);
-      });
-
-      // update count
-      const remaining = todos.filter(t=>!t.done).length;
-      countEl.textContent = `${remaining} ${remaining===1?'task':'tasks'} left`;
-      save();
-    }
-
-    function startEdit(todo, li, span){
-      const input = document.createElement('input');
-      input.className='edit-input'; input.value = todo.text; input.setAttribute('aria-label','Edit task');
-      span.replaceWith(input);
-      input.focus(); input.select();
-
-      function finish(saveEdit){
-        if(saveEdit){
-          const nv = input.value.trim();
-          if(nv) todo.text = nv; else { todos = todos.filter(t=>t.id!==todo.id); }
-        }
-        input.replaceWith(span);
-        render();
-      }
-
-      input.addEventListener('blur', ()=> finish(true));
-      input.addEventListener('keydown', e=>{
-        if(e.key==='Enter') finish(true);
-        if(e.key==='Escape') finish(false);
-      });
-    }
-
-    // add new
-    function addTask(text){
-      const t = text.trim(); if(!t) return;
-      todos.unshift({id:uid(), text:t, done:false});
-      newTodo.value=''; save(); render();
-    }
-
-    addBtn.addEventListener('click', ()=> addTask(newTodo.value));
-    newTodo.addEventListener('keydown', e=>{ if(e.key==='Enter') addTask(newTodo.value); });
-
-    // filters
-    filters.forEach(btn=>btn.addEventListener('click', ()=>{
-      filters.forEach(b=>b.classList.remove('active')); btn.classList.add('active');
-      filter = btn.dataset.filter; render();
-    }));
-
-    clearCompleted.addEventListener('click', ()=>{
-      todos = todos.filter(t=>!t.done); save(); render();
-    });
-    clearAll.addEventListener('click', ()=>{
-      if(confirm('Delete ALL tasks?')){ todos = []; save(); render(); }
-    });
-
-    // initial load
-    load(); render();
-
-    // expose for debug (optional)
-    window._todos = todos;
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
